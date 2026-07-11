@@ -1,9 +1,9 @@
 import * as React from 'react'
 
 import {
-  SwitchIcon as SwitchIconPrimitive,
   Switch as SwitchPrimitive,
   SwitchThumb as SwitchThumbPrimitive,
+  SwitchIcon as SwitchIconPrimitive,
   type SwitchProps as SwitchPrimitiveProps,
 } from '@/components/animate-ui/primitives/radix/switch'
 import { cn } from '@/lib/utils'
@@ -26,15 +26,15 @@ function Switch({
   return (
     <SwitchPrimitive
       className={cn(
-        'peer relative flex h-5 w-8 shrink-0 items-center justify-start rounded-full border border-transparent px-px shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50',
-        'data-[state=checked]:justify-end data-[state=checked]:bg-primary data-[state=unchecked]:bg-input dark:data-[state=unchecked]:bg-input/80',
+        'relative peer focus-visible:border-ring focus-visible:ring-ring/50 flex h-5 w-8 px-px shrink-0 items-center justify-start rounded-full border border-transparent shadow-xs outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50',
+        'data-[state=checked]:bg-primary data-[state=unchecked]:bg-input dark:data-[state=unchecked]:bg-input/80 data-[state=checked]:justify-end',
         className,
       )}
       {...props}
     >
       <SwitchThumbPrimitive
         className={cn(
-          'pointer-events-none relative z-10 block size-4 rounded-full bg-background ring-0 dark:data-[state=checked]:bg-primary-foreground dark:data-[state=unchecked]:bg-foreground',
+          'relative z-10 bg-background dark:data-[state=unchecked]:bg-foreground dark:data-[state=checked]:bg-primary-foreground pointer-events-none block size-4 rounded-full ring-0',
         )}
         pressedAnimation={{ width: pressedWidth }}
       >

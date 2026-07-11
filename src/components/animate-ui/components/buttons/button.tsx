@@ -1,10 +1,11 @@
 'use client'
 
 import { cva, type VariantProps } from 'class-variance-authority'
+import * as React from 'react'
 
 import {
   Button as ButtonPrimitive,
-  type ButtonProps as ButtonPrimitiveProperties,
+  type ButtonProps as ButtonPrimitiveProps,
 } from '@/components/animate-ui/primitives/buttons/button'
 import { cn } from '@/lib/utils'
 
@@ -39,12 +40,10 @@ const buttonVariants = cva(
   },
 )
 
-type ButtonProperties = ButtonPrimitiveProperties & VariantProps<typeof buttonVariants>
+type ButtonProps = ButtonPrimitiveProps & VariantProps<typeof buttonVariants>
 
-function Button({ className, variant, size, ...properties }: ButtonProperties) {
-  return (
-    <ButtonPrimitive className={cn(buttonVariants({ variant, size, className }))} {...properties} />
-  )
+function Button({ className, variant, size, ...props }: ButtonProps) {
+  return <ButtonPrimitive className={cn(buttonVariants({ variant, size, className }))} {...props} />
 }
 
-export { Button, buttonVariants, type ButtonProperties as ButtonProps }
+export { Button, buttonVariants, type ButtonProps }

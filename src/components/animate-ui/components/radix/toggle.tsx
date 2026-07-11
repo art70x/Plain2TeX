@@ -1,11 +1,12 @@
 import { cva, type VariantProps } from 'class-variance-authority'
+import * as React from 'react'
 
 import {
-  ToggleHighlight as ToggleHighlightPrimitive,
-  ToggleItem as ToggleItemPrimitive,
   Toggle as TogglePrimitive,
-  type ToggleItemProps as ToggleItemPrimitiveProps,
+  ToggleItem as ToggleItemPrimitive,
+  ToggleHighlight as ToggleHighlightPrimitive,
   type ToggleProps as TogglePrimitiveProps,
+  type ToggleItemProps as ToggleItemPrimitiveProps,
 } from '@/components/animate-ui/primitives/radix/toggle'
 import { cn } from '@/lib/utils'
 

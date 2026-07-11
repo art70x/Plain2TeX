@@ -1,6 +1,6 @@
 'use client'
 
-import { AnimatePresence, motion, type HTMLMotionProps } from 'motion/react'
+import { motion, AnimatePresence, type HTMLMotionProps } from 'motion/react'
 import { Toggle as TogglePrimitive } from 'radix-ui'
 import * as React from 'react'
 
@@ -86,8 +86,8 @@ export {
   ToggleHighlight,
   ToggleItem,
   useToggle,
-  type ToggleContextType,
+  type ToggleProps,
   type ToggleHighlightProps,
   type ToggleItemProps,
-  type ToggleProps,
+  type ToggleContextType,
 }

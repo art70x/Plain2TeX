@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Label } from '@/components/ui/label'
 
-import 'katex/dist/katex-swap.min.css'
+import '@/katex-swap.css'
 import { useSettings } from '@/contexts/settings-context'
 import { formatShortcut, useHotkeys } from '@/hooks/use-hotkeys'
 import { parseExpression } from '@/lib/math-parser'
@@ -62,60 +62,39 @@ export default function EquationFormatter() {
     }
   }, [latex])
 
-  const applyExportColor = useCallback(
-    (element: HTMLElement) => {
-      element.style.color = exportColors.text
-      for (const child of element.querySelectorAll<HTMLElement>('.katex, .katex *'))
-        child.style.color = exportColors.text
-    },
-    [exportColors.text],
-  )
-
-  const clearExportColor = useCallback((element: HTMLElement) => {
-    element.style.color = ''
-    for (const child of element.querySelectorAll<HTMLElement>('.katex, .katex *'))
-      child.style.color = ''
-  }, [])
-
   const handleExportPng = useCallback(async () => {
     if (!previewReference.current || !latex) return
     try {
-      applyExportColor(previewReference.current)
       const dataUrl = await toPng(previewReference.current, {
         pixelRatio: exportDpi,
         backgroundColor: exportColors.background,
         skipFonts: true,
       })
-      clearExportColor(previewReference.current)
       const link = Object.assign(document.createElement('a'), {
         download: 'equation.png',
         href: dataUrl,
       })
       link.click()
     } catch (error_) {
-      clearExportColor(previewReference.current!)
       console.error('PNG export failed:', error_)
     }
-  }, [latex, exportDpi, exportColors, applyExportColor, clearExportColor])
+  }, [latex, exportDpi, exportColors])
 
   const handleExportSvg = useCallback(async () => {
     if (!previewReference.current || !latex) return
     try {
-      applyExportColor(previewReference.current)
       const dataUrl = await toSvg(previewReference.current, {
         backgroundColor: exportColors.background,
         skipFonts: true,
       })
-      clearExportColor(previewReference.current)
       const link = document.createElement('a')
       link.download = 'equation.svg'
       link.href = dataUrl
       link.click()
     } catch (error_) {
-      clearExportColor(previewReference.current!)
       console.error('SVG export failed:', error_)
     }
-  }, [latex, exportColors, applyExportColor, clearExportColor])
+  }, [latex, exportColors])
 
   // Register keyboard shortcuts
   useHotkeys([
@@ -172,8 +151,8 @@ export default function EquationFormatter() {
           id="math-input"
           value={input}
           onChange={(event) => setInput(event.target.value)}
-          placeholder="e.g. 2/(4*4) or sin(theta)^2 + cos(theta)^2"
-          className="w-full flex-1 resize-none border border-input bg-card p-4 font-mono text-base text-foreground transition-shadow placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring focus:outline-none md:text-lg"
+          placeholder="Try: 2/(4*4), sqrt(x^2+1), (a+b)^2"
+          className="w-full flex-1 resize-none rounded-xl border border-input bg-card p-4 font-mono text-base text-foreground transition-shadow placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring focus:outline-none md:text-lg"
           spellCheck={false}
           autoComplete="off"
           aria-describedby="parse-error"
@@ -190,14 +169,16 @@ export default function EquationFormatter() {
         <div
           ref={previewReference}
           className="flex flex-1 items-center justify-center border px-4"
+          style={{
+            backgroundColor: exportColors.background,
+          }}
           aria-live="polite"
           aria-label="Rendered equation"
           role="img"
         >
           {renderedHtml ? (
             <div
-              className="text-foreground"
-              style={{ fontSize: `${fontSize}rem` }}
+              style={{ fontSize: `${fontSize}rem`, color: exportColors.text }}
               dangerouslySetInnerHTML={{ __html: renderedHtml }}
             />
           ) : (

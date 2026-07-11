@@ -1,25 +1,26 @@
 import { XIcon } from 'lucide-react'
+import * as React from 'react'
 
 import {
-  DialogClose as DialogClosePrimitive,
+  Dialog as DialogPrimitive,
   DialogContent as DialogContentPrimitive,
   DialogDescription as DialogDescriptionPrimitive,
   DialogFooter as DialogFooterPrimitive,
   DialogHeader as DialogHeaderPrimitive,
-  DialogOverlay as DialogOverlayPrimitive,
-  DialogPortal as DialogPortalPrimitive,
-  Dialog as DialogPrimitive,
   DialogTitle as DialogTitlePrimitive,
   DialogTrigger as DialogTriggerPrimitive,
-  type DialogCloseProps as DialogClosePrimitiveProps,
+  DialogPortal as DialogPortalPrimitive,
+  DialogOverlay as DialogOverlayPrimitive,
+  DialogClose as DialogClosePrimitive,
+  type DialogProps as DialogPrimitiveProps,
   type DialogContentProps as DialogContentPrimitiveProps,
   type DialogDescriptionProps as DialogDescriptionPrimitiveProps,
   type DialogFooterProps as DialogFooterPrimitiveProps,
   type DialogHeaderProps as DialogHeaderPrimitiveProps,
-  type DialogOverlayProps as DialogOverlayPrimitiveProps,
-  type DialogProps as DialogPrimitiveProps,
   type DialogTitleProps as DialogTitlePrimitiveProps,
   type DialogTriggerProps as DialogTriggerPrimitiveProps,
+  type DialogOverlayProps as DialogOverlayPrimitiveProps,
+  type DialogCloseProps as DialogClosePrimitiveProps,
 } from '@/components/animate-ui/primitives/radix/dialog'
 import { cn } from '@/lib/utils'
 
@@ -67,7 +68,7 @@ function DialogContent({
       <DialogOverlay />
       <DialogContentPrimitive
         className={cn(
-          'fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border bg-background p-6 shadow-lg sm:max-w-lg',
+          'bg-background fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg sm:max-w-lg',
           className,
         )}
         {...props}
@@ -122,7 +123,7 @@ type DialogDescriptionProps = DialogDescriptionPrimitiveProps
 function DialogDescription({ className, ...props }: DialogDescriptionProps) {
   return (
     <DialogDescriptionPrimitive
-      className={cn('text-sm text-muted-foreground', className)}
+      className={cn('text-muted-foreground text-sm', className)}
       {...props}
     />
   )
@@ -130,19 +131,19 @@ function DialogDescription({ className, ...props }: DialogDescriptionProps) {
 
 export {
   Dialog,
+  DialogTrigger,
   DialogClose,
   DialogContent,
-  DialogDescription,
-  DialogFooter,
   DialogHeader,
+  DialogFooter,
   DialogTitle,
-  DialogTrigger,
+  DialogDescription,
+  type DialogProps,
+  type DialogTriggerProps,
   type DialogCloseProps,
   type DialogContentProps,
-  type DialogDescriptionProps,
-  type DialogFooterProps,
   type DialogHeaderProps,
-  type DialogProps,
+  type DialogFooterProps,
   type DialogTitleProps,
-  type DialogTriggerProps,
+  type DialogDescriptionProps,
 }

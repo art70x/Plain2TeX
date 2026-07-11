@@ -1,3 +1,4 @@
+import { useTheme } from 'components/theme-provider'
 import {
   createContext,
   useCallback,
@@ -17,20 +18,25 @@ export interface ExportColors {
 }
 
 interface Settings {
-  darkMode: boolean
   exportColors: ExportColors
   fontSize: number
   implicitMul: ParseOptions['implicitMul']
 }
 
+type Theme = 'light' | 'dark' | 'system'
+
 interface SettingsContextValue extends Settings {
-  setDarkMode: (v: boolean) => void
+  theme: Theme
+  setTheme: (theme: Theme) => void
+
   setExportColors: (c: ExportColors) => void
   setFontSize: (v: number) => void
   setImplicitMul: (v: ParseOptions['implicitMul']) => void
+
   // Install
   canInstall: boolean
   installPwa: () => Promise<void>
+
   // SW update lifecycle
   needRefresh: boolean
   offlineReady: boolean
@@ -45,8 +51,10 @@ interface BeforeInstallPromptEvent extends Event {
 const STORAGE_KEY = 'eq-settings'
 
 const defaults: Settings = {
-  darkMode: false,
-  exportColors: { background: '#f4f4f5', text: '#18181b' },
+  exportColors: {
+    background: '#f4f4f5',
+    text: '#18181b',
+  },
   fontSize: 2,
   implicitMul: 'cdot',
 }
@@ -54,19 +62,29 @@ const defaults: Settings = {
 function load(): Settings {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) return { ...defaults, ...(JSON.parse(raw) as Partial<Settings>) }
+
+    if (raw) {
+      return {
+        ...defaults,
+        ...(JSON.parse(raw) as Partial<Settings>),
+      }
+    }
   } catch (error) {
     console.error('Failed to load settings:', error)
   }
+
   return defaults
 }
 
 const SettingsContext = createContext<SettingsContextValue | null>(null)
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
-  const [settings, setSettings] = useState<Settings>(load)
+  const [settings, setSettings] = useState(load)
+
+  const { theme, setTheme } = useTheme()
 
   const deferredPromptReference = useRef<BeforeInstallPromptEvent | null>(null)
+
   const [canInstall, setCanInstall] = useState(false)
 
   const {
@@ -87,56 +105,76 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, [settings])
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', settings.darkMode)
-  }, [settings.darkMode])
-
-  useEffect(() => {
     const handler = (event: Event) => {
       event.preventDefault()
       deferredPromptReference.current = event as BeforeInstallPromptEvent
       setCanInstall(true)
     }
-    const installedHandler = () => setCanInstall(false)
-    globalThis.addEventListener('beforeinstallprompt', handler)
-    globalThis.addEventListener('appinstalled', installedHandler)
+
+    const installedHandler = () => {
+      setCanInstall(false)
+    }
+
+    window.addEventListener('beforeinstallprompt', handler)
+    window.addEventListener('appinstalled', installedHandler)
+
     return () => {
-      globalThis.removeEventListener('beforeinstallprompt', handler)
-      globalThis.removeEventListener('appinstalled', installedHandler)
+      window.removeEventListener('beforeinstallprompt', handler)
+      window.removeEventListener('appinstalled', installedHandler)
     }
   }, [])
 
   const installPwa = useCallback(async () => {
     const prompt = deferredPromptReference.current
+
     if (!prompt) return
+
     await prompt.prompt()
+
     const { outcome } = await prompt.userChoice
+
     if (outcome === 'accepted') {
       deferredPromptReference.current = null
       setCanInstall(false)
     }
   }, [])
 
-  const setDarkMode = useCallback((v: boolean) => setSettings((s) => ({ ...s, darkMode: v })), [])
-  const setExportColors = useCallback(
-    (c: ExportColors) => setSettings((s) => ({ ...s, exportColors: c })),
-    [],
-  )
-  const setFontSize = useCallback((v: number) => setSettings((s) => ({ ...s, fontSize: v })), [])
-  const setImplicitMul = useCallback(
-    (v: ParseOptions['implicitMul']) => setSettings((s) => ({ ...s, implicitMul: v })),
-    [],
-  )
+  const setExportColors = useCallback((colors: ExportColors) => {
+    setSettings((previous) => ({
+      ...previous,
+      exportColors: colors,
+    }))
+  }, [])
+
+  const setFontSize = useCallback((size: number) => {
+    setSettings((previous) => ({
+      ...previous,
+      fontSize: size,
+    }))
+  }, [])
+
+  const setImplicitMul = useCallback((value: ParseOptions['implicitMul']) => {
+    setSettings((previous) => ({
+      ...previous,
+      implicitMul: value,
+    }))
+  }, [])
 
   return (
     <SettingsContext.Provider
       value={{
         ...settings,
-        setDarkMode,
+
+        theme: (theme ?? 'system') as Theme,
+        setTheme,
+
         setExportColors,
         setFontSize,
         setImplicitMul,
+
         canInstall,
         installPwa,
+
         needRefresh,
         offlineReady,
         updateServiceWorker,
@@ -149,6 +187,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
 export function useSettings() {
   const context = useContext(SettingsContext)
-  if (!context) throw new Error('useSettings must be inside SettingsProvider')
+
+  if (!context) {
+    throw new Error('useSettings must be used inside SettingsProvider')
+  }
+
   return context
 }

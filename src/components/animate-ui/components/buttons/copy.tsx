@@ -113,4 +113,4 @@ function CopyButton({
   )
 }
 
-export { buttonVariants, CopyButton, type CopyButtonProps }
+export { CopyButton, buttonVariants, type CopyButtonProps }

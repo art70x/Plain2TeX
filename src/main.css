@@ -186,6 +186,7 @@ font-face {
 
   html {
     scroll-behavior: smooth;
+    @apply font-sans;
   }
 
   :focus-visible {

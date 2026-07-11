@@ -2,10 +2,10 @@
 
 import {
   motion,
-  type HTMLMotionProps,
-  type LegacyAnimationControls,
   type TargetAndTransition,
   type VariantLabels,
+  type HTMLMotionProps,
+  type LegacyAnimationControls,
 } from 'motion/react'
 import { Switch as SwitchPrimitives } from 'radix-ui'
 import * as React from 'react'
@@ -108,12 +108,12 @@ function SwitchIcon({
 
 export {
   Switch,
-  SwitchIcon,
   SwitchThumb,
+  SwitchIcon,
   useSwitch,
-  type SwitchContextType,
-  type SwitchIconPosition,
-  type SwitchIconProps,
   type SwitchProps,
   type SwitchThumbProps,
+  type SwitchIconProps,
+  type SwitchIconPosition,
+  type SwitchContextType,
 }

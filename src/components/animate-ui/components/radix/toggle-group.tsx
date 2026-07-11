@@ -1,14 +1,15 @@
 import { type VariantProps } from 'class-variance-authority'
+import * as React from 'react'
 
 import { toggleVariants } from '@/components/animate-ui/components/radix/toggle'
 import {
-  ToggleGroupHighlightItem as ToggleGroupHighlightItemPrimitive,
-  ToggleGroupHighlight as ToggleGroupHighlightPrimitive,
-  ToggleGroupItem as ToggleGroupItemPrimitive,
   ToggleGroup as ToggleGroupPrimitive,
+  ToggleGroupItem as ToggleGroupItemPrimitive,
+  ToggleGroupHighlight as ToggleGroupHighlightPrimitive,
+  ToggleGroupHighlightItem as ToggleGroupHighlightItemPrimitive,
   useToggleGroup as useToggleGroupPrimitive,
-  type ToggleGroupItemProps as ToggleGroupItemPrimitiveProps,
   type ToggleGroupProps as ToggleGroupPrimitiveProps,
+  type ToggleGroupItemProps as ToggleGroupItemPrimitiveProps,
 } from '@/components/animate-ui/primitives/radix/toggle-group'
 import { getStrictContext } from '@/lib/get-strict-context'
 import { cn } from '@/lib/utils'
@@ -24,7 +25,7 @@ function ToggleGroup({ className, variant, size, children, ...props }: ToggleGro
       data-variant={variant}
       data-size={size}
       className={cn(
-        'group/toggle-group flex w-fit items-center gap-0.5 rounded-lg data-[variant=outline]:border data-[variant=outline]:p-0.5 data-[variant=outline]:shadow-xs',
+        'group/toggle-group flex gap-0.5 w-fit items-center rounded-lg data-[variant=outline]:shadow-xs data-[variant=outline]:border data-[variant=outline]:p-0.5',
         className,
       )}
       {...props}
@@ -51,7 +52,7 @@ function ToggleGroupItem({ className, children, variant, size, ...props }: Toggl
   return (
     <ToggleGroupHighlightItemPrimitive
       value={props.value}
-      className={cn(type === 'multiple' && 'rounded-md bg-accent')}
+      className={cn(type === 'multiple' && 'bg-accent rounded-md')}
     >
       <ToggleGroupItemPrimitive
         data-variant={contextVariant || variant}
@@ -61,7 +62,7 @@ function ToggleGroupItem({ className, children, variant, size, ...props }: Toggl
             variant: contextVariant || variant,
             size: contextSize || size,
           }),
-          'min-w-0 flex-1 shrink-0 rounded-md border-0 shadow-none focus:z-10 focus-visible:z-10',
+          'min-w-0 border-0 flex-1 shrink-0 shadow-none rounded-md focus:z-10 focus-visible:z-10',
           className,
         )}
         {...props}
@@ -72,4 +73,4 @@ function ToggleGroupItem({ className, children, variant, size, ...props }: Toggl
   )
 }
 
-export { ToggleGroup, ToggleGroupItem, type ToggleGroupItemProps, type ToggleGroupProps }
+export { ToggleGroup, ToggleGroupItem, type ToggleGroupProps, type ToggleGroupItemProps }

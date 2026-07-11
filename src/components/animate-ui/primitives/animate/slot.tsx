@@ -1,6 +1,6 @@
 'use client'
 
-import { isMotionComponent, motion, type HTMLMotionProps } from 'motion/react'
+import { motion, isMotionComponent, type HTMLMotionProps } from 'motion/react'
 import * as React from 'react'
 
 import { cn } from '@/lib/utils'
@@ -75,4 +75,4 @@ function Slot<T extends HTMLElement = HTMLElement>({ children, ref, ...props }: 
   return <Base {...mergedProps} ref={mergeRefs(childRef as React.Ref<T>, ref)} />
 }
 
-export { Slot, type AnyProps, type DOMMotionProps, type SlotProps, type WithAsChild }
+export { Slot, type SlotProps, type WithAsChild, type DOMMotionProps, type AnyProps }

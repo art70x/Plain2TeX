@@ -135,13 +135,13 @@ function ToggleGroupHighlightItem({ children, style, ...props }: ToggleGroupHigh
 
 export {
   ToggleGroup,
+  ToggleGroupItem,
   ToggleGroupHighlight,
   ToggleGroupHighlightItem,
-  ToggleGroupItem,
   useToggleGroup,
-  type ToggleGroupContextType,
-  type ToggleGroupHighlightItemProps,
-  type ToggleGroupHighlightProps,
-  type ToggleGroupItemProps,
   type ToggleGroupProps,
+  type ToggleGroupItemProps,
+  type ToggleGroupHighlightProps,
+  type ToggleGroupHighlightItemProps,
+  type ToggleGroupContextType,
 }

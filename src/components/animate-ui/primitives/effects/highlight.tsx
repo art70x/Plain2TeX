@@ -606,4 +606,4 @@ function HighlightItem<T extends React.ElementType>({
   )
 }
 
-export { Highlight, HighlightItem, useHighlight, type HighlightItemProps, type HighlightProps }
+export { Highlight, HighlightItem, useHighlight, type HighlightProps, type HighlightItemProps }
