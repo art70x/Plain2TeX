@@ -19,6 +19,7 @@ export default defineConfig([
     rules: {
       'react-refresh/only-export-components': 'off',
       'react-hooks/static-components': 'warn',
+      'react-hooks/set-state-in-effect': 'warn'
     },
 
     languageOptions: {
