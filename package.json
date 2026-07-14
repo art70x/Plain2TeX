@@ -58,7 +58,7 @@
     "npm-run-all2": "^9.0.2",
     "oxfmt": "^0.58.0",
     "shadcn": "^4.13.0",
-    "svgo": "^4.0.1",
+    "svgo": "^4.0.2",
     "taze": "^19.14.1",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.63.0",
@@ -72,5 +72,5 @@
     "sharp": "^0.35.3",
     "sharp-ico": "^0.1.5"
   },
-  "packageManager": "pnpm@11.11.0"
+  "packageManager": "pnpm@11.13.0"
 }
